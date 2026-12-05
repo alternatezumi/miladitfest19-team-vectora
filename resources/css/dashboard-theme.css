@@ -60,6 +60,10 @@
     max-width: 980px;
 }
 
+.dash-container--auth {
+    max-width: 500px;
+}
+
 .dash-container--wide {
     max-width: 1360px;
 }
@@ -437,78 +441,37 @@
 /* ==========================================================================
    Halaman 1: Auth / Login
    ========================================================================== */
-.dash-auth-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 1.75rem;
-    align-items: start;
+.dash-auth-single {
+    margin: 1rem auto 0;
 }
 
-@media (max-width: 860px) {
-    .dash-auth-grid {
-        grid-template-columns: 1fr;
-    }
+.dash-auth-footer {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dash-border);
+    text-align: center;
 }
 
-.dash-demo-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.dash-demo-btn {
-    width: 100%;
-    min-height: 56px;
-    display: flex;
+.dash-auth-back-link {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    text-align: left;
-    background-color: var(--dash-surface);
-    border: 1px solid var(--dash-border);
-    border-radius: var(--dash-radius-sm);
-    cursor: pointer;
-    transition: all 0.25s var(--dash-ease);
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dash-navy-700);
+    text-decoration: none;
+    transition: color 0.2s var(--dash-ease);
 }
 
-.dash-demo-btn:hover {
-    transform: translateY(-2px);
-    background-color: var(--dash-surface-muted);
-    border-color: var(--dash-navy-700);
-    box-shadow: 0 6px 14px rgba(16, 42, 67, 0.08), 0 0 0 3px rgba(30, 64, 175, 0.12);
+.dash-auth-back-link:hover {
+    color: var(--dash-navy-950);
+    text-decoration: underline;
 }
 
-.dash-demo-btn.is-selected {
-    border-color: var(--dash-navy-700);
-    background-color: #EFF4FB;
-}
-
-.dash-demo-btn:focus-visible {
+.dash-auth-back-link:focus-visible {
     outline: 2px solid var(--dash-navy-700);
     outline-offset: 2px;
-}
-
-.dash-demo-btn__role {
-    display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--dash-text);
-}
-
-.dash-demo-btn__email {
-    display: block;
-    margin-top: 0.125rem;
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.8125rem;
-    color: var(--dash-text-muted);
-}
-
-.dash-demo-btn__action {
-    flex-shrink: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--dash-navy-700);
+    border-radius: 4px;
 }
 
 /* ==========================================================================
@@ -1082,7 +1045,6 @@
 @media (prefers-reduced-motion: reduce) {
     .dash-animate-in,
     .dash-btn,
-    .dash-demo-btn,
     .dash-stat-card,
     .dash-queue-row,
     .dash-kolektif-row,
@@ -1093,7 +1055,6 @@
         transition: none;
     }
     .dash-btn--primary:hover,
-    .dash-demo-btn:hover,
     .dash-stat-card:hover {
         transform: none;
     }

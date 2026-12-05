@@ -79,7 +79,7 @@
                            class="px-3.5 py-1.5 text-sm font-medium text-white border border-white/30 hover:bg-white/10 rounded-md transition-colors">
                             Masuk
                         </a>
-                        <a href="{{ route('pendaftaran.create') }}"
+                        <a href="{{ route('register') }}"
                            class="px-3.5 py-1.5 text-sm font-medium text-white bg-[#1B5FA8] hover:bg-[#164e8a] rounded-md transition-colors">
                             Daftar Lapak
                         </a>
@@ -124,7 +124,7 @@
                 <a href="{{ route('peta.index') }}#tentang" class="block py-1.5 text-slate-300">Tentang</a>
                 <div class="pt-2 flex gap-2">
                     <a href="{{ route('login') }}" class="flex-1 text-center py-2 border border-white/30 text-white rounded-md">Masuk</a>
-                    <a href="{{ route('pendaftaran.create') }}" class="flex-1 text-center py-2 bg-[#1B5FA8] text-white rounded-md">Daftar Lapak</a>
+                    <a href="{{ route('register') }}" class="flex-1 text-center py-2 bg-[#1B5FA8] text-white rounded-md">Daftar Lapak</a>
                 </div>
             @else
                 @if(auth()->user()->punyaPeran('pkl', 'ketua_paguyuban'))
