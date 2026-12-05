@@ -10,13 +10,21 @@ class LogAudit extends Model
     protected $table = 'log_audit';
 
     protected $fillable = [
-        'pengguna_id', 'aksi', 'jenis_objek', 'objek_id', 'waktu', 'keterangan',
+        'pengguna_id',
+        'aksi',
+        'jenis_objek',
+        'objek_id',
+        'waktu',
+        'keterangan',
     ];
 
-    protected $casts = [
-        'objek_id' => 'integer',
-        'waktu' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'objek_id' => 'integer',
+            'waktu' => 'datetime',
+        ];
+    }
 
     public function pengguna(): BelongsTo
     {

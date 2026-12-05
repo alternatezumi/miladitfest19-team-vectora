@@ -7,28 +7,48 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TagihanRetribusi extends Model
 {
-    public const BELUM_LUNAS = 'Belum Lunas';
-    public const LUNAS = 'Lunas';
-
     protected $table = 'tagihan_retribusi';
 
     protected $fillable = [
-        'lapak_id', 'periode', 'nominal', 'status', 'tanggal_pelunasan',
-        'petugas_id', 'kode_referensi',
+        'lapak_id',
+        'periode',
+        'nominal',
+        'status',
+        'tanggal_pelunasan',
+        'petugas_id',
+        'kode_referensi',
     ];
 
-    protected $casts = [
-        'nominal' => 'integer',
-        'tanggal_pelunasan' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'nominal' => 'integer',
+            'tanggal_pelunasan' => 'datetime',
+        ];
+    }
 
     public function lapak(): BelongsTo
     {
-        return $this->belongsTo(Lapak::class, 'lapak_id');
+        return $this->belongsTo(Lapak::class);
     }
 
     public function petugas(): BelongsTo
     {
         return $this->belongsTo(Pengguna::class, 'petugas_id');
+    }
+
+    public function scopeBelumLunas($query)
+    {
+        return $query->where('status', 'Belum Lunas');
+    }
+
+    public function scopeLunas($query)
+    {
+        return $query->where('status', 'Lunas');
+    }
+
+    public function sudahLunas(): bool
+    {
+        return $this->status === 'Lunas';
     }
 }
