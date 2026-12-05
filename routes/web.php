@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 // ===== BLOK A: PUBLIK DAN AUTH (be-core) — MULAI =====
 Route::get('/', function () {
-    return view('welcome');
+    return Route::has('peta.index') ? redirect()->route('peta.index') : view('welcome');
 })->name('beranda');
 Route::get('/login', [AuthController::class, 'showLogin'])->middleware('guest')->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest')->name('login.proses');
