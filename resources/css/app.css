@@ -9,3 +9,27 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+:root {
+    --pkl-paper: #F8F7F4;
+    --pkl-surface: #FFFFFF;
+    --pkl-ink: #172228;
+    --pkl-muted: #55626B;
+    --pkl-control: #76817C;
+    --pkl-accent: #1B5FA8;
+    --pkl-legal: #146635;
+    --pkl-pending: #6D4900;
+    --pkl-rejected: #9B1C1C;
+}
+
+body {
+    background-color: var(--pkl-paper);
+    color: var(--pkl-ink);
+}
+
+/* Hilangkan shadow default berlebihan pada popup Leaflet agar sesuai gaya flat-border Figma */
+.leaflet-popup-content-wrapper {
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(23, 34, 40, 0.08);
+}

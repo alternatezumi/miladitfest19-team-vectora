@@ -48,7 +48,8 @@ Route::middleware(['auth', 'peran:admin_satpol'])->group(function () {
 
 
 // ===== BLOK D1: HALAMAN FRONTEND PETA (fe-peta) — MULAI =====
-// (kosong: diisi fe-peta)
+Route::get('/peta', [\App\Http\Controllers\PetaController::class, 'index'])->name('peta.index');
+Route::get('/lapak/{lapak}', [\App\Http\Controllers\PetaController::class, 'show'])->name('lapak.detail');
 // ===== BLOK D1: HALAMAN FRONTEND PETA (fe-peta) — SELESAI =====
 
 
