@@ -43,7 +43,38 @@ Route::middleware(['auth', 'peran:admin_satpol'])->group(function () {
 
 
 // ===== BLOK C: RETRIBUSI (be-retribusi) — MULAI =====
-// (kosong: diisi be-retribusi)
+use App\Http\Controllers\EksporRetribusiController;
+use App\Http\Controllers\RetribusiController;
+use App\Http\Controllers\ZonaController;
+
+Route::middleware(['auth', 'peran:admin_disperindag'])
+    ->prefix('retribusi')
+    ->group(function () {
+
+        Route::get('/zona', [ZonaController::class, 'index'])
+            ->name('zona.index');
+
+        Route::post('/zona', [ZonaController::class, 'store'])
+            ->name('zona.store');
+
+        Route::put('/zona/{zona}', [ZonaController::class, 'update'])
+            ->name('zona.update');
+
+        Route::get('/', [RetribusiController::class, 'index'])
+            ->name('retribusi.index');
+
+        Route::post('/terbit', [RetribusiController::class, 'terbit'])
+            ->name('retribusi.terbit');
+
+        Route::post('/{tagihan}/lunas', [RetribusiController::class, 'lunas'])
+            ->name('retribusi.lunas');
+
+        Route::get('/ekspor-pdf', [EksporRetribusiController::class, 'export'])
+    ->name('retribusi.ekspor');
+
+        Route::get('/riwayat', [RetribusiController::class, 'riwayat'])
+            ->name('retribusi.riwayat');
+    });
 // ===== BLOK C: RETRIBUSI (be-retribusi) — SELESAI =====
 
 
