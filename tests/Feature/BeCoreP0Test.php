@@ -181,7 +181,7 @@ class BeCoreP0Test extends TestCase
             'objek_id' => $lapak->id,
         ]);
 
-        // Zona dilarang otomatis status_peta = merah
+        // Pendaftaran baru ke zona dilarang ditolak validasi
         $this->actingAs($pkl)
             ->post('/pendaftaran', [
                 'nama_usaha' => 'Lapak Zona Merah',
@@ -195,9 +195,12 @@ class BeCoreP0Test extends TestCase
                 'longitude' => 101.390,
                 'foto' => UploadedFile::fake()->image('merah.png'),
             ])
-            ->assertRedirect(route('pendaftaran.saya'));
+            ->assertSessionHasErrors('zona_id');
 
-        $this->assertSame('merah', Lapak::where('nama_usaha', 'Lapak Zona Merah')->value('status_peta'));
+        // Lapak di zona dilarang (dari model/seeder) otomatis status_peta = merah & label publik netral
+        $lapakZonaDilarang = Lapak::where('zona_id', $zonaDilarang->id)->firstOrFail();
+        $this->assertSame('merah', $lapakZonaDilarang->hitungStatusPeta());
+        $this->assertSame('Tidak Sesuai Ketentuan', $lapakZonaDilarang->hitungLabelStatus());
     }
 
     public function test_pendaftaran_kolektif_ditolak_pkl_dan_berhasil_ketua_paguyuban(): void
