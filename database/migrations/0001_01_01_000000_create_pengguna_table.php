@@ -6,17 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
+        // FK pengguna.paguyuban_id ditambahkan di migrasi terakhir
+        // (relasi melingkar dengan paguyuban.ketua_id).
+        Schema::create('pengguna', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('nama');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('no_hp', 20)->nullable();
+            $table->enum('peran', ['pkl', 'ketua_paguyuban', 'admin_satpol', 'admin_disperindag'])->default('pkl');
+            $table->unsignedBigInteger('paguyuban_id')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
@@ -37,13 +38,10 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('pengguna');
     }
 };
