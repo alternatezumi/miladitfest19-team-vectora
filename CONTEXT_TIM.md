@@ -1,6 +1,6 @@
 # CONTEXT_TIM.md — Kontrak Bersama PKL Tertata
 
-> **Versi 1.0** · Penulis tunggal: Lead `be-core` (M. Azmi Farhan). Anggota lain **baca saja**; usul perubahan lewat grup.
+> **Versi 1.1** · Penulis tunggal: Lead `be-core` (M. Azmi Farhan). Anggota lain **baca saja**; usul perubahan lewat grup.
 > Perubahan kontrak diumumkan dengan awalan `[KONTRAK BERUBAH]` dan wajib dibalas "siap" oleh 3 anggota lain.
 > Baca ulang: sebelum fitur baru, setelah `merge dev`, saat error `Route [...] not defined` / `Undefined variable` / `Unknown column`, dan sebelum menulis prompt ke AI.
 
@@ -169,17 +169,17 @@ Status: **Aktif** = sudah ada di `dev`; **Rencana** = akan dibuat pemilik blok (
 | Nama route | Method | URL | Peran yang boleh | Blok / pemilik | Status |
 | --- | --- | --- | --- | --- | --- |
 | `beranda` | GET | `/` | publik | A / be-core | Aktif (placeholder) |
-| `login` | GET | `/login` | tamu | A / be-core (view `auth.login` oleh fe-dashboard) | Rencana |
-| `login.proses` | POST | `/login` | tamu | A / be-core | Rencana |
-| `logout` | POST | `/logout` | semua login | A / be-core | Rencana |
-| `api.peta.lapak` | GET | `/api/peta/lapak` | publik | A / be-core | Rencana |
-| `pendaftaran.create` | GET | `/pendaftaran` | `pkl`, `ketua_paguyuban` | B / be-core | Rencana |
-| `pendaftaran.store` | POST | `/pendaftaran` | `pkl`, `ketua_paguyuban` | B / be-core | Rencana |
-| `pendaftaran.kolektif.store` | POST | `/pendaftaran/kolektif` | `ketua_paguyuban` | B / be-core | Rencana |
-| `pendaftaran.saya` | GET | `/pendaftaran/saya` | `pkl` (sendiri), `ketua_paguyuban` (anggota) | B / be-core | Rencana |
-| `verifikasi.index` | GET | `/verifikasi` | `admin_satpol` | B / be-core | Rencana |
-| `verifikasi.show` | GET | `/verifikasi/{perizinan}` | `admin_satpol` | B / be-core | Rencana |
-| `verifikasi.keputusan` | POST | `/verifikasi/{perizinan}/keputusan` | `admin_satpol` | B / be-core | Rencana |
+| `login` | GET | `/login` | tamu | A / be-core (view `auth.login` oleh fe-dashboard) | Aktif |
+| `login.proses` | POST | `/login` | tamu | A / be-core | Aktif |
+| `logout` | POST | `/logout` | semua login | A / be-core | Aktif |
+| `api.peta.lapak` | GET | `/api/peta/lapak` | publik | A / be-core | Aktif |
+| `pendaftaran.create` | GET | `/pendaftaran` | `pkl`, `ketua_paguyuban` | B / be-core | Aktif |
+| `pendaftaran.store` | POST | `/pendaftaran` | `pkl`, `ketua_paguyuban` | B / be-core | Aktif |
+| `pendaftaran.kolektif.store` | POST | `/pendaftaran/kolektif` | `ketua_paguyuban` | B / be-core | Aktif |
+| `pendaftaran.saya` | GET | `/pendaftaran/saya` | `pkl` (sendiri), `ketua_paguyuban` (anggota) | B / be-core | Aktif |
+| `verifikasi.index` | GET | `/verifikasi` | `admin_satpol` | B / be-core | Aktif |
+| `verifikasi.show` | GET | `/verifikasi/{perizinan}` | `admin_satpol` | B / be-core | Aktif |
+| `verifikasi.keputusan` | POST | `/verifikasi/{perizinan}/keputusan` | `admin_satpol` | B / be-core | Aktif |
 | `zona.index` | GET | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Rencana |
 | `zona.store` | POST | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Rencana |
 | `zona.update` | PUT | `/retribusi/zona/{zona}` | `admin_disperindag` | C / be-retribusi | Rencana |
@@ -236,11 +236,14 @@ Wajib: tulis response lewat **whitelist field eksplisit** (bukan `->toArray()` m
 
 Controller memakai `view('nama.view', compact(...))`. Frontend hanya memakai variabel di bawah; butuh tambahan → `[MINTA]` ke be-core. Selain itu semua view mendapat `auth()->user()` (objek `Pengguna`) dan flash `session('sukses')` / `session('galat')`.
 
-| Halaman | View (pemilik fe) | Variabel |
+| Halaman | View (pemilik fe) | Variabel & Field Form |
 | --- | --- | --- |
+| **Login** (`login`) | `auth.login` | `$akunDemo` (Collection array `['nama','email','peran']` untuk quick-fill non-produksi), `$passwordDemo` (string/null). Field POST `login.proses`: `email`, `password`, `ingat` (opsional bool). |
 | **H1 Peta Publik** (`peta.index`) | `peta.index` | `$zonaList` (Collection `Zona`: `id`,`nama_ruas`,`kecamatan`), `$kecamatanList` (array string unik), `$urlApiPeta` (`route('api.peta.lapak')`), `$pusatPeta` (`['lat'=>0.5170,'lng'=>101.4470,'zoom'=>14]`). Data marker diambil via fetch dari API (seksi 5), **bukan** di-embed. |
-| **H2 Form Pendaftaran** (`pendaftaran.create`) | `pendaftaran.create` | `$zonaList` (hanya zona `diizinkan`: `id`,`nama_ruas`,`kecamatan`,`jam_mulai`,`jam_selesai`), `$bolehKolektif` (bool, true bila peran `ketua_paguyuban`), `$paguyuban` (`Paguyuban`/null), `$pusatPeta`. Field POST: `nama_usaha`, `jenis_dagangan`, `panjang`, `lebar`, `zona_id`, `jam_mulai`, `jam_selesai`, `latitude`, `longitude`, `foto` (file wajib, multipart); kolektif: `lapak[n][...]` dengan field sama + `pemilik_id`/`anggota_id` anggota paguyuban. |
-| **H3 Verifikasi Satpol PP** (`verifikasi.index`) | `verifikasi.index` | `$antrean` (paginator `Perizinan` status `Pending`, eager load `lapak.zona`, `lapak.pemilik`), `$zonaList`, `$filterZona` (id/null), `$ringkasan` (`['pending'=>int,'approved'=>int,'rejected'=>int]`). Detail panel: `$perizinan` (`Perizinan` + `lapak.zona`, `lapak.pemilik`). Field POST keputusan: `status` (`Approved`/`Rejected`), `catatan` (wajib bila `Rejected`), `masa_berlaku` (opsional date). |
+| **H2 Form Pendaftaran** (`pendaftaran.create`) | `pendaftaran.create` | `$zonaList` (Collection `Zona`: `id`,`nama_ruas`,`kecamatan`,`status_zona`,`jam_mulai`,`jam_selesai`), `$bolehKolektif` (bool, true bila peran `ketua_paguyuban`), `$paguyuban` (`Paguyuban`/null + relasi `anggota`), `$pusatPeta`. Field POST `pendaftaran.store` (multipart): `nama_usaha`, `jenis_dagangan`, `panjang`, `lebar`, `zona_id`, `jam_mulai` (`HH:MM`), `jam_selesai` (`HH:MM`), `latitude`, `longitude`, `foto` (wajib, `jpg/jpeg/png/webp`, maks 2MB). Field POST `pendaftaran.kolektif.store`: `lapak[n][nama_usaha]`, `lapak[n][jenis_dagangan]`, `lapak[n][panjang]`, `lapak[n][lebar]`, `lapak[n][zona_id]`, `lapak[n][jam_mulai]`, `lapak[n][jam_selesai]`, `lapak[n][latitude]`, `lapak[n][longitude]`, `lapak[n][foto]` (wajib), serta opsional `lapak[n][pemilik_id]` (anggota existing) atau `lapak[n][nama_pemilik]`, `lapak[n][email_pemilik]`, `lapak[n][no_hp_pemilik]` (buat akun PKL baru di paguyuban ketua). |
+| **Lapak Saya** (`pendaftaran.saya`) | `pendaftaran.saya` | `$lapakList` (Collection `Lapak` + `zona`, `pemilik:id,nama,no_hp`, `perizinanTerakhir`), `$bolehKolektif` (bool), `$paguyuban` (`Paguyuban`/null). |
+| **H3 Verifikasi Satpol PP** (`verifikasi.index`) | `verifikasi.index` | `$antrean` (paginator `Perizinan`, eager load `lapak.zona`, `lapak.pemilik`, `lapak.paguyuban`), `$zonaList`, `$filterZona` (int/null), `$filterStatus` (string, default `Pending`; bisa `semua`/`Pending`/`Approved`/`Rejected`), `$ringkasan` (`['pending'=>int,'approved'=>int,'rejected'=>int]`). |
+| **Detail Verifikasi** (`verifikasi.show`) | `verifikasi.show` | `$perizinan` (`Perizinan` + `lapak.zona`, `lapak.pemilik`, `lapak.paguyuban`, `pemeriksa`), `$fotoUrl` (string/null). Field POST `verifikasi.keputusan`: `status` (`Approved`/`Rejected`), `catatan` (wajib bila `Rejected`), `masa_berlaku` (opsional date `Y-m-d`; default `+1 tahun` bila `Approved`). |
 | **H4 Dasbor Retribusi** (`retribusi.index`) | `retribusi.index` | `$tagihan` (paginator `TagihanRetribusi` + `lapak.zona`, `petugas`), `$ringkasan` (`['total'=>int,'lunas'=>int,'belum_lunas'=>int,'nominal_total'=>int,'nominal_lunas'=>int]`), `$zonaList` (tarif: `nama_ruas`,`tarif_resmi`,`satuan_periode`), `$periodeList` (array string, mis. `['2026-12','2026-11']`), `$filterPeriode`, `$filterZona`. Aksi tutup: `retribusi.lunas`, `retribusi.terbit`, `retribusi.ekspor`. |
 | **H5 Detail Lapak** (`lapak.detail`) | `lapak-detail.show` | `$lapak` (`Lapak` + `zona`), `$labelStatus` (string), `$riwayatPerizinan` (Collection `Perizinan`, terbaru dulu, + `pemeriksa`; **hanya** bila `$bolehLihatPribadi`, selain itu koleksi hanya `status`+tanggal), `$bolehLihatPribadi` (bool), `$pemilik` (`Pengguna`/null — null bila tak berhak), `$riwayatTagihan` (Collection/null; hanya pemilik, ketua paguyuban terkait, admin), `$logAudit` (Collection/null; hanya admin), `$fotoUrl` (string/null). |
 
@@ -286,3 +289,4 @@ Data seeder (`migrate:fresh --seed`): 8 pengguna, 1 paguyuban, 4 zona (3 `diizin
 | Versi | Waktu | Perubahan | Dampak |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 10:55 WIB | Kontrak awal: 7 entitas DB + migrasi (urutan aman relasi melingkar), 7 model + auth provider `Pengguna`, seeder Pekanbaru (8 akun, 4 zona, 15 lapak), sekat blok `routes/web.php`, kontrak route/JSON/Blade. Model `User` & factory bawaan dihapus. | **Semua anggota:** `git merge dev` lalu `php artisan migrate:fresh --seed`. Gunakan `Pengguna` (bukan `User`), tabel `pengguna` (bukan `users`). |
+| 1.1 | 2026-12-05 11:32 WIB | Blok 2 (`be-core`): Middleware `peran` (`CekPeran`), `AuthController`, `PetaController` (API publik patuh UU PDP + Detail Lapak), `PendaftaranController` (mandiri & kolektif), `VerifikasiController` (Satpol PP). Status route Blok A & B menjadi **Aktif**. Detail field form & variabel Blade dilengkapi di Seksi 6 (`auth.login`, `pendaftaran.saya`, `verifikasi.show`, dan payload kolektif `lapak[n][...]`). | **`fe-dashboard` & `fe-peta`:** Route Blok A & B sudah bisa langsung dipakai. |
