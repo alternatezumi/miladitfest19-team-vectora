@@ -325,15 +325,24 @@
                                 Klik area peta untuk menandai titik lokasi lapak. Klik kembali pada peta untuk memindahkan marker.
                             </p>
 
+                            {{-- min-height inline: jaga-jaga bila .dash-map-box belum punya tinggi di CSS,
+                                 karena container tanpa tinggi membuat peta Leaflet tidak terlihat. --}}
                             <div
                                 id="map-pendaftaran-mandiri"
                                 class="dash-map-box"
+                                style="min-height: 320px;"
                                 data-center-lat="{{ $pusatLat }}"
                                 data-center-lng="{{ $pusatLng }}"
                                 data-center-zoom="{{ $pusatZoom }}"
                                 role="region"
                                 aria-label="Peta interaktif untuk menentukan koordinat lapak"
                             ></div>
+
+                            <noscript>
+                                <p class="dash-field-error">
+                                    Peta membutuhkan JavaScript. Aktifkan JavaScript di browser Anda untuk menandai lokasi lapak.
+                                </p>
+                            </noscript>
 
                             <div class="dash-field-row">
                                 <div class="dash-field" style="margin-bottom: 0;">
@@ -397,6 +406,11 @@
                 @csrf
                 <input type="hidden" name="mode_form" value="kolektif">
 
+                {{-- Error tingkat form (mis. "minimal satu lapak") yang tidak menempel ke kolom tertentu --}}
+                @error('lapak')
+                    <div class="dash-alert dash-alert--error" role="alert">{{ $message }}</div>
+                @enderror
+
                 <div class="dash-form-grid">
                     <div>
                         <div id="kolektif-rows" class="dash-kolektif-list">
@@ -451,6 +465,7 @@
                             <div
                                 id="map-pendaftaran-kolektif"
                                 class="dash-map-box dash-map-box--kolektif"
+                                style="min-height: 320px;"
                                 data-center-lat="{{ $pusatLat }}"
                                 data-center-lng="{{ $pusatLng }}"
                                 data-center-zoom="{{ $pusatZoom }}"
