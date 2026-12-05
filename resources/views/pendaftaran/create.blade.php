@@ -3,6 +3,7 @@
 @section('title', 'Daftarkan Lapak — PKL Tertata')
 
 @push('styles')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     @vite(['resources/css/dashboard-theme.css'])
 @endpush
 
@@ -492,5 +493,6 @@
 @endsection
 
 @push('scripts')
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     @vite(['resources/js/dashboard-ui.js'])
 @endpush
