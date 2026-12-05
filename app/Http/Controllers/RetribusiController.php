@@ -225,30 +225,39 @@ class RetribusiController extends Controller
 
         return $kode;
     }
-public function riwayat(Request $request): View
-{
-    $pengguna = auth()->user();
+    public function riwayat(Request $request): View
+    {
+        $pengguna = auth()->user();
 
-    $query = TagihanRetribusi::query()
-        ->with([
-            'lapak.zona',
-        ])
-        ->latest('id');
+        $query = TagihanRetribusi::query()
+            ->with([
+                'lapak.zona',
+            ])
+            ->latest('id');
 
-    if ($pengguna->peran === 'pkl') {
-        $query->whereHas('lapak', function ($lapakQuery) use ($pengguna) {
-            $lapakQuery->where('pemilik_id', $pengguna->id);
-        });
-    } elseif ($pengguna->peran === 'ketua_paguyuban') {
-        $query->whereHas('lapak', function ($lapakQuery) use ($pengguna) {
-            $lapakQuery->where('paguyuban_id', $pengguna->paguyuban_id);
-        });
+        if ($pengguna->peran === 'pkl') {
+            $query->whereHas('lapak', function ($lapakQuery) use ($pengguna) {
+                $lapakQuery->where('pemilik_id', $pengguna->id);
+            });
+        } elseif ($pengguna->peran === 'ketua_paguyuban') {
+            $query->whereHas('lapak', function ($lapakQuery) use ($pengguna) {
+                $lapakQuery->where(function ($subQuery) use ($pengguna) {
+                    if ($pengguna->paguyuban_id !== null) {
+                        $subQuery->where('paguyuban_id', $pengguna->paguyuban_id)
+                            ->orWhere('pemilik_id', $pengguna->id);
+                    } else {
+                        $subQuery->where('pemilik_id', $pengguna->id);
+                    }
+                });
+            });
+        } else {
+            $query->whereRaw('1 = 0');
+        }
+
+        $riwayat = $query
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('retribusi.riwayat', compact('riwayat'));
     }
-
-    $riwayat = $query
-        ->paginate(15)
-        ->withQueryString();
-
-    return view('retribusi.riwayat', compact('riwayat'));
-}
 }

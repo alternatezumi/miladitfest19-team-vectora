@@ -180,14 +180,14 @@ Status: **Aktif** = sudah ada di `dev`; **Rencana** = akan dibuat pemilik blok (
 | `verifikasi.index` | GET | `/verifikasi` | `admin_satpol` | B / be-core | Aktif |
 | `verifikasi.show` | GET | `/verifikasi/{perizinan}` | `admin_satpol` | B / be-core | Aktif |
 | `verifikasi.keputusan` | POST | `/verifikasi/{perizinan}/keputusan` | `admin_satpol` | B / be-core | Aktif |
-| `zona.index` | GET | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `zona.store` | POST | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `zona.update` | PUT | `/retribusi/zona/{zona}` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `retribusi.index` | GET | `/retribusi` | `admin_disperindag` (+ `admin_satpol` baca) | C / be-retribusi | Rencana |
-| `retribusi.terbit` | POST | `/retribusi/terbit` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `retribusi.lunas` | POST | `/retribusi/{tagihan}/lunas` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `retribusi.ekspor` | GET | `/retribusi/ekspor-pdf` | `admin_disperindag` | C / be-retribusi | Rencana |
-| `retribusi.riwayat` | GET | `/retribusi/riwayat` | `pkl` (sendiri), `ketua_paguyuban` (anggota) | C / be-retribusi | Rencana |
+| `zona.index` | GET | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `zona.store` | POST | `/retribusi/zona` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `zona.update` | PUT | `/retribusi/zona/{zona}` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `retribusi.index` | GET | `/retribusi` | `admin_disperindag`, `admin_satpol` (baca) | C / be-retribusi | Aktif |
+| `retribusi.terbit` | POST | `/retribusi/terbit` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `retribusi.lunas` | POST | `/retribusi/{tagihan}/lunas` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `retribusi.ekspor` | GET | `/retribusi/ekspor-pdf` | `admin_disperindag` | C / be-retribusi | Aktif |
+| `retribusi.riwayat` | GET | `/retribusi/riwayat` | `pkl` (sendiri), `ketua_paguyuban` (anggota) | C / be-retribusi | Aktif |
 | `peta.index` | GET | `/peta` | publik | D1 / fe-peta (data dari be-core) | Rencana |
 | `lapak.detail` | GET | `/lapak/{lapak}` | publik (data sensitif sesuai peran) | D1 / fe-peta (data dari be-core) | Rencana |
 
@@ -291,3 +291,4 @@ Data seeder (`migrate:fresh --seed`): 8 pengguna, 1 paguyuban, 4 zona (3 `diizin
 | 1.0 | 2026-12-05 10:55 WIB | Kontrak awal: 7 entitas DB + migrasi (urutan aman relasi melingkar), 7 model + auth provider `Pengguna`, seeder Pekanbaru (8 akun, 4 zona, 15 lapak), sekat blok `routes/web.php`, kontrak route/JSON/Blade. Model `User` & factory bawaan dihapus. | **Semua anggota:** `git merge dev` lalu `php artisan migrate:fresh --seed`. Gunakan `Pengguna` (bukan `User`), tabel `pengguna` (bukan `users`). |
 | 1.1 | 2026-12-05 11:32 WIB | Blok 2 (`be-core`): Middleware `peran` (`CekPeran`), `AuthController`, `PetaController` (API publik patuh UU PDP + Detail Lapak), `PendaftaranController` (mandiri & kolektif), `VerifikasiController` (Satpol PP). Status route Blok A & B menjadi **Aktif**. Detail field form & variabel Blade dilengkapi di Seksi 6 (`auth.login`, `pendaftaran.saya`, `verifikasi.show`, dan payload kolektif `lapak[n][...]`). | **`fe-dashboard` & `fe-peta`:** Route Blok A & B sudah bisa langsung dipakai. |
 | 1.2 | 2026-12-05 17:45 WIB | `be-core`: Mempertahankan validasi `PendaftaranController` yang menolak pengajuan baru di zona `dilarang` (`zona_id.exists`) dan menyelaraskan `BeCoreP0Test` untuk menguji penolakan validasi tersebut serta aturan marker `merah` / `"Tidak Sesuai Ketentuan"` pada lapak zona `dilarang`. | **Semua anggota:** Pendaftaran baru hanya diizinkan pada zona `diizinkan`; marker `merah` tetap berlaku untuk data lapak di zona `dilarang`. |
+| 1.3 | 2026-12-05 20:35 WIB | `be-core`: Perbaikan RBAC Blok C di `routes/web.php` (3 grup middleware tegas untuk `pkl,ketua_paguyuban`, `admin_disperindag,admin_satpol`, dan `admin_disperindag`), penguncian isolasi data `RetribusiController@riwayat` untuk `ketua_paguyuban`, penambahan `RetribusiRbacTest`, dan aktivasi status route Blok C di Seksi 4. | **Semua anggota:** Seluruh route Blok C kini berstatus **Aktif** dengan pembatasan akses sesuai peran dan isolasi data paguyuban. |
