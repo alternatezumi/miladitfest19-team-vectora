@@ -86,6 +86,12 @@
             @if ($bolehKelola)
                 <div class="dash-toolbar__filters">
                     <a
+                        href="{{ route('zona.index') }}"
+                        class="dash-btn dash-btn--secondary dash-btn--sm"
+                    >
+                        Kelola Zona &amp; Tarif
+                    </a>
+                    <a
                         href="{{ route('retribusi.ekspor', array_filter(['periode' => $periodeAktif, 'zona_id' => $filterZona ?? null])) }}"
                         class="dash-btn dash-btn--secondary dash-btn--sm"
                     >
@@ -312,7 +318,7 @@
                                     <div class="dash-tarif-item__meta">
                                         <span>Kec. {{ $zona->kecamatan }}</span>
                                         <span class="dash-badge {{ $isDilarang ? 'dash-badge--rejected' : 'dash-badge--legal' }}">
-                                            {{ $zona->status_zona }}
+                                            {{ ucfirst($zona->status_zona) }}
                                         </span>
                                     </div>
                                 </div>

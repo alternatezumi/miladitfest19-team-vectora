@@ -7,7 +7,7 @@
 @endpush
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
     {{-- Header Judul + Counter Kanan --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
         <h1 class="text-2xl font-bold text-[#172228] tracking-tight">Peta Lapak PKL Pekanbaru</h1>
@@ -83,7 +83,7 @@
             <div id="peta-publik" class="w-full h-[500px] lg:h-[600px] z-10"></div>
 
             {{-- Legenda Warna di Pojok Kiri Bawah (sesuai Figma) --}}
-            <div class="absolute bottom-4 left-4 z-[400] bg-white/95 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs space-y-1.5 shadow-sm">
+            <div class="absolute bottom-3 left-3 px-2.5 py-2 text-[11px] sm:bottom-4 sm:left-4 sm:px-3.5 sm:py-2.5 sm:text-xs z-[400] bg-white/95 border border-slate-200 rounded-lg space-y-1.5 shadow-sm">
                 <div class="font-bold text-[#172228] mb-1">Legenda Warna</div>
                 <div class="flex items-center gap-2 text-[#172228]">
                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#146635" stroke="#172228" stroke-width="1.5"/></svg>
@@ -103,14 +103,14 @@
 
     {{-- Bagian Tentang & Kebijakan Privasi (target link navbar & footer) --}}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-        <section id="tentang" class="bg-white border border-slate-200 rounded-xl p-5">
+        <section id="tentang" class="scroll-mt-20 bg-white border border-slate-200 rounded-xl p-5">
             <h2 class="text-base font-bold text-[#172228]">Tentang PKL Tertata</h2>
             <p class="text-sm text-[#55626B] mt-2 leading-relaxed">
                 PKL Tertata menyatukan pendataan perizinan lapak, pemetaan ruang publik Kota Pekanbaru, dan pencatatan retribusi resmi agar pedagang, paguyuban, dan pemerintah memiliki satu rujukan data yang transparan.
             </p>
         </section>
 
-        <section id="kebijakan-privasi" class="bg-white border border-slate-200 rounded-xl p-5">
+        <section id="kebijakan-privasi" class="scroll-mt-20 bg-white border border-slate-200 rounded-xl p-5">
             <h2 class="text-base font-bold text-[#172228]">Kebijakan Privasi (UU No. 27/2022)</h2>
             <p class="text-sm text-[#55626B] mt-2 leading-relaxed">
                 Data pribadi pemilik lapak (nama lengkap, nomor HP, catatan verifikasi internal, dan riwayat tagihan) tidak dipublikasikan pada peta umum dan hanya dapat diakses oleh pihak berwenang sesuai perannya.

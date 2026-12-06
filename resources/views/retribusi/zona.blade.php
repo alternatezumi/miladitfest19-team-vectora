@@ -94,7 +94,7 @@
                                         <td>{{ $zona->kecamatan }}</td>
                                         <td style="white-space: nowrap;">
                                             <span class="dash-badge {{ $isDilarang ? 'dash-badge--rejected' : 'dash-badge--legal' }}">
-                                                {{ $zona->status_zona }}
+                                                {{ ucfirst($zona->status_zona) }}
                                             </span>
                                         </td>
                                         <td class="dash-mono" style="white-space: nowrap;">

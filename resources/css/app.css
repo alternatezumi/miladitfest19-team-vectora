@@ -33,3 +33,11 @@ body {
     border: 1px solid #e2e8f0;
     box-shadow: 0 4px 12px rgba(23, 34, 40, 0.08);
 }
+
+/* Sorotan visual saat anchor #tentang atau #kebijakan-privasi ditekan */
+#tentang:target,
+#kebijakan-privasi:target {
+    border-color: var(--pkl-accent);
+    box-shadow: 0 0 0 3px rgba(27, 95, 168, 0.18);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}

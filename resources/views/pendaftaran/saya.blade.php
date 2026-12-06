@@ -15,7 +15,7 @@
                 <div class="dash-card__navy-top">
                     <p class="dash-card__eyebrow">
                         @if(!empty($paguyuban))
-                            Paguyuban: {{ $paguyuban->nama ?? 'Terdaftar' }}
+                            Paguyuban: {{ $paguyuban->nama_kelompok ?? 'Terdaftar' }}
                         @else
                             Pendaftaran Mandiri PKL
                         @endif
@@ -42,9 +42,9 @@
         <div class="dash-card dash-animate-in">
             <div class="dash-card__body">
                 @if($lapakList->isEmpty())
-                    <div style="text-align: center; padding: 2.5rem 1rem;">
-                        <p class="dash-panel-title" style="margin-bottom: 0.5rem;">Belum Ada Lapak Terdaftar</p>
-                        <p class="dash-panel-desc" style="max-width: 28rem; margin: 0 auto 1.25rem;">
+                    <div class="dash-empty-state" style="border: 0; padding: 2.5rem 1rem;">
+                        <p class="dash-empty-state__title">Belum Ada Lapak Terdaftar</p>
+                        <p class="dash-empty-state__desc">
                             Anda belum memiliki pengajuan lapak. Silakan ajukan pendaftaran lapak untuk mendapatkan verifikasi resmi.
                         </p>
                         <a href="{{ route('pendaftaran.create') }}" class="dash-btn dash-btn--primary" style="width: auto; display: inline-flex;">
@@ -52,51 +52,53 @@
                         </a>
                     </div>
                 @else
-                    <div style="overflow-x: auto;">
-                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                    <div class="dash-table-wrap">
+                        <table class="dash-table" aria-label="Daftar lapak terdaftar">
                             <thead>
-                                <tr style="border-bottom: 1px solid #D9E2EC; color: #486581; font-size: 0.8rem; text-transform: uppercase;">
-                                    <th style="padding: 0.75rem 1rem;">Nama Usaha</th>
-                                    <th style="padding: 0.75rem 1rem;">Jenis & Ukuran</th>
-                                    <th style="padding: 0.75rem 1rem;">Zona & Jam Berjualan</th>
-                                    <th style="padding: 0.75rem 1rem;">Status Izin</th>
-                                    <th style="padding: 0.75rem 1rem;">Aksi</th>
+                                <tr>
+                                    <th scope="col">Nama Usaha</th>
+                                    <th scope="col">Jenis &amp; Ukuran</th>
+                                    <th scope="col">Zona &amp; Jam Berjualan</th>
+                                    <th scope="col">Status Izin</th>
+                                    <th scope="col">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($lapakList as $lapak)
                                     @php
-                                        $statusIzin = $lapak->perizinanTerbaru->status ?? $lapak->status_izin ?? 'pending';
+                                        $statusIzin = $lapak->perizinanTerakhir->status ?? 'Pending';
                                         $badgeClass = match(strtolower($statusIzin)) {
-                                            'approved', 'disetujui' => 'background:#DCFCE7; color:#146635;',
-                                            'rejected', 'ditolak' => 'background:#FEE2E2; color:#9B1C1C;',
-                                            default => 'background:#FEF3C7; color:#92400E;',
+                                            'approved', 'disetujui' => 'dash-badge--legal',
+                                            'rejected', 'ditolak' => 'dash-badge--rejected',
+                                            default => 'dash-badge--pending',
                                         };
+                                        $jamMulai = $lapak->jam_mulai ? substr((string) $lapak->jam_mulai, 0, 5) : '-';
+                                        $jamSelesai = $lapak->jam_selesai ? substr((string) $lapak->jam_selesai, 0, 5) : '-';
                                     @endphp
-                                    <tr style="border-bottom: 1px solid #E6EEF8;">
-                                        <td style="padding: 0.9rem 1rem; font-weight: 600; color: #102A43;">
+                                    <tr>
+                                        <td style="font-weight: 600;">
                                             {{ $lapak->nama_usaha }}
                                         </td>
-                                        <td style="padding: 0.9rem 1rem; color: #334E68;">
-                                            {{ $lapak->jenis_dagangan }}<br>
-                                            <span style="font-size: 0.8rem; color: #627D98;">
-                                                {{ $lapak->panjang }}m × {{ $lapak->lebar }}m
-                                            </span>
+                                        <td>
+                                            <div>{{ $lapak->jenis_dagangan }}</div>
+                                            <div class="dash-field-hint" style="margin-top: 0.125rem;">
+                                                {{ $lapak->panjang }}m &times; {{ $lapak->lebar }}m
+                                            </div>
                                         </td>
-                                        <td style="padding: 0.9rem 1rem; color: #334E68;">
-                                            {{ $lapak->zona->nama ?? '-' }}<br>
-                                            <span style="font-size: 0.8rem; color: #627D98;">
-                                                {{ $lapak->jam_mulai }} – {{ $lapak->jam_selesai }}
-                                            </span>
+                                        <td>
+                                            <div>{{ $lapak->zona->nama_ruas ?? '-' }}</div>
+                                            <div class="dash-field-hint dash-mono" style="margin-top: 0.125rem;">
+                                                {{ $jamMulai }} - {{ $jamSelesai }} WIB
+                                            </div>
                                         </td>
-                                        <td style="padding: 0.9rem 1rem;">
-                                            <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; {{ $badgeClass }}">
+                                        <td style="white-space: nowrap;">
+                                            <span class="dash-badge {{ $badgeClass }}">
                                                 {{ ucfirst($statusIzin) }}
                                             </span>
                                         </td>
-                                        <td style="padding: 0.9rem 1rem;">
-                                            <a href="{{ route('lapak.detail', $lapak->id) }}" style="color: #1E40AF; font-weight: 600; text-decoration: none;">
-                                                Lihat Detail →
+                                        <td style="white-space: nowrap;">
+                                            <a href="{{ route('lapak.detail', $lapak->id) }}" class="dash-auth-back-link">
+                                                Lihat Detail
                                             </a>
                                         </td>
                                     </tr>

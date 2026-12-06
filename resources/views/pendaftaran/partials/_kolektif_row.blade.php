@@ -51,7 +51,7 @@
     </div>
     @endif
 
-    <div class="dash-field-row" data-owner-box="new">
+    <div data-owner-box="new">
         <div class="dash-field">
             <label class="dash-label">Nama pemilik</label>
             <input
@@ -63,27 +63,29 @@
                 value="{{ data_get($rowOld, 'nama_pemilik') }}"
             >
         </div>
-        <div class="dash-field">
-            <label class="dash-label">Email pemilik</label>
-            <input
-                type="email"
-                class="dash-input"
-                placeholder="email@example.com"
-                data-name-pattern="lapak[__INDEX__][email_pemilik]"
-                name="{{ $isTpl ? '' : "lapak[{$idx}][email_pemilik]" }}"
-                value="{{ data_get($rowOld, 'email_pemilik') }}"
-            >
-        </div>
-        <div class="dash-field">
-            <label class="dash-label">No. HP pemilik</label>
-            <input
-                type="text"
-                class="dash-input"
-                placeholder="08xxxxxxxxxx"
-                data-name-pattern="lapak[__INDEX__][no_hp_pemilik]"
-                name="{{ $isTpl ? '' : "lapak[{$idx}][no_hp_pemilik]" }}"
-                value="{{ data_get($rowOld, 'no_hp_pemilik') }}"
-            >
+        <div class="dash-field-row">
+            <div class="dash-field">
+                <label class="dash-label">Email pemilik</label>
+                <input
+                    type="email"
+                    class="dash-input"
+                    placeholder="email@example.com"
+                    data-name-pattern="lapak[__INDEX__][email_pemilik]"
+                    name="{{ $isTpl ? '' : "lapak[{$idx}][email_pemilik]" }}"
+                    value="{{ data_get($rowOld, 'email_pemilik') }}"
+                >
+            </div>
+            <div class="dash-field">
+                <label class="dash-label">No. HP pemilik</label>
+                <input
+                    type="text"
+                    class="dash-input"
+                    placeholder="08xxxxxxxxxx"
+                    data-name-pattern="lapak[__INDEX__][no_hp_pemilik]"
+                    name="{{ $isTpl ? '' : "lapak[{$idx}][no_hp_pemilik]" }}"
+                    value="{{ data_get($rowOld, 'no_hp_pemilik') }}"
+                >
+            </div>
         </div>
     </div>
 

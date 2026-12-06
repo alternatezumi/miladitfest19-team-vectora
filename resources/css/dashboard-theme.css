@@ -4,20 +4,20 @@
    ========================================================================== */
 
    :root {
-    --dash-bg: #F4F7FB;
+    --dash-bg: #F8F7F4;
     --dash-surface: #FFFFFF;
     --dash-surface-muted: #F8FAFC;
     --dash-border: #D9E2EC;
     --dash-border-control: #627D98;
 
-    --dash-navy-950: #0B192C;
-    --dash-navy-900: #102A43;
-    --dash-navy-700: #1E3A8A;
-    --dash-navy-600: #1E40AF;
-    --dash-navy-grad: linear-gradient(135deg, #0B192C 0%, #163A63 60%, #1E40AF 100%);
+    --dash-navy-950: #172228;
+    --dash-navy-900: #1E2E38;
+    --dash-navy-700: #1B5FA8;
+    --dash-navy-600: #164E8A;
+    --dash-navy-grad: linear-gradient(135deg, #172228 0%, #193E64 58%, #1B5FA8 100%);
 
-    --dash-text: #102A43;
-    --dash-text-muted: #486581;
+    --dash-text: #172228;
+    --dash-text-muted: #55626B;
     --dash-text-inverse: #FFFFFF;
 
     --dash-danger: #B3261E;
@@ -65,7 +65,7 @@
 }
 
 .dash-container--wide {
-    max-width: 1360px;
+    max-width: 1280px;
 }
 
 .dash-mono {
@@ -285,7 +285,7 @@
 .dash-textarea:focus {
     outline: none;
     border-color: var(--dash-navy-700);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+    box-shadow: 0 0 0 3px rgba(27, 95, 168, 0.2);
 }
 
 .dash-input[aria-invalid="true"],
@@ -373,8 +373,8 @@
 
 .dash-btn--primary:hover:not(:disabled) {
     transform: translateY(-2px);
-    border-color: #3B82F6;
-    box-shadow: 0 8px 20px rgba(16, 42, 67, 0.24), 0 0 0 3px rgba(30, 64, 175, 0.16);
+    border-color: var(--dash-navy-700);
+    box-shadow: 0 8px 20px rgba(23, 34, 40, 0.22), 0 0 0 3px rgba(27, 95, 168, 0.16);
 }
 
 .dash-btn--primary:active:not(:disabled) {
@@ -390,7 +390,7 @@
 .dash-btn--secondary:hover:not(:disabled) {
     background-color: var(--dash-surface-muted);
     border-color: var(--dash-navy-700);
-    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    box-shadow: 0 0 0 3px rgba(27, 95, 168, 0.1);
 }
 
 .dash-btn--danger-outline {
@@ -523,7 +523,7 @@
 
 .dash-sticky-panel {
     position: sticky;
-    top: 1.25rem;
+    top: 4.5rem;
 }
 
 @media (max-width: 960px) {
@@ -712,7 +712,7 @@
 .dash-toolbar__select:focus {
     outline: none;
     border-color: var(--dash-navy-700);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+    box-shadow: 0 0 0 3px rgba(27, 95, 168, 0.2);
 }
 
 .dash-toolbar__stats {
@@ -781,7 +781,7 @@
 }
 
 .dash-queue-row.is-active {
-    background-color: #EDF3FA;
+    background-color: #EEF4FA;
     box-shadow: inset 4px 0 0 var(--dash-navy-700);
 }
 
@@ -1040,6 +1040,31 @@
 
 .dash-tarif-item__price--blocked {
     color: var(--status-rejected-text);
+}
+
+@media (max-width: 640px) {
+    .dash-page {
+        padding: 1.25rem 0.75rem 2.5rem;
+    }
+
+    .dash-card__body {
+        padding: 1rem;
+    }
+
+    .dash-page-banner,
+    .dash-card__navy-header {
+        padding: 1.25rem 1rem;
+    }
+
+    .dash-toolbar__group {
+        width: 100%;
+    }
+
+    .dash-toolbar__select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

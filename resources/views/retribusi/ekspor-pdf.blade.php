@@ -1,7 +1,7 @@
 {{-- Simpan di: resources/views/retribusi/ekspor-pdf.blade.php --}}
 @php
     $namaZona = $filterZona
-        ? optional(optional(optional($tagihan->first())->lapak)->zona)->nama
+        ? optional(optional(optional($tagihan->first())->lapak)->zona)->nama_ruas
         : null;
 
     $labelPeriode = $filterPeriode
@@ -31,6 +31,7 @@
         table.data td { border-bottom: 1px solid #dde1ea; padding: 6px; vertical-align: top; }
         table.data tr:nth-child(even) td { background: #f6f8fc; }
         .kanan { text-align: right; }
+        .nowrap { white-space: nowrap; }
         .lunas { color: #166534; font-weight: bold; }
         .belum { color: #9a3412; font-weight: bold; }
         .kosong { text-align: center; padding: 18px; color: #666; }
@@ -82,9 +83,9 @@
                     <td>{{ $i + 1 }}</td>
                     <td>{{ $t->kode_referensi }}</td>
                     <td>{{ optional($t->lapak)->nama_usaha ?? optional($t->lapak)->nama ?? '-' }}</td>
-                    <td>{{ optional(optional($t->lapak)->zona)->nama ?? '-' }}</td>
-                    <td class="kanan">{{ $rp($t->nominal) }}</td>
-                    <td class="{{ $t->status === 'Lunas' ? 'lunas' : 'belum' }}">{{ $t->status }}</td>
+                    <td>{{ optional(optional($t->lapak)->zona)->nama_ruas ?? '-' }}</td>
+                    <td class="kanan nowrap">{{ $rp($t->nominal) }}</td>
+                    <td class="nowrap {{ $t->status === 'Lunas' ? 'lunas' : 'belum' }}">{{ $t->status }}</td>
                     <td>{{ optional($t->petugas)->nama ?? '-' }}</td>
                 </tr>
             @empty
@@ -93,6 +94,6 @@
         </tbody>
     </table>
 
-    <div class="footer">Dicetak pada {{ now()->format('d/m/Y H:i') }}</div>
+    <div class="footer">Dicetak pada {{ now()->timezone('Asia/Jakarta')->format('d-m-Y H:i') }} WIB</div>
 </body>
 </html>
