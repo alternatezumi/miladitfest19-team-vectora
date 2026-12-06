@@ -81,7 +81,7 @@
                         </a>
                         <a href="{{ route('pendaftaran.create') }}"
                            class="px-3.5 py-1.5 text-sm font-medium text-white bg-[#1B5FA8] hover:bg-[#164e8a] rounded-md transition-colors">
-                            Daftar Lapak
+                            Registrasi
                         </a>
                     @else
                         @php
