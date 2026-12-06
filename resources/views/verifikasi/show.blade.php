@@ -54,18 +54,6 @@
             </a>
         </div>
 
-        @if (session('sukses'))
-            <div class="dash-alert dash-alert--success" role="status">
-                {{ session('sukses') }}
-            </div>
-        @endif
-
-        @if (session('galat'))
-            <div class="dash-alert dash-alert--error" role="alert">
-                {{ session('galat') }}
-            </div>
-        @endif
-
         @if ($errors->any())
             <div class="dash-alert dash-alert--error" role="alert">
                 <strong>Keputusan belum dapat disimpan.</strong>

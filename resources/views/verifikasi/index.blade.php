@@ -51,18 +51,6 @@
             </p>
         </header>
 
-        @if (session('sukses'))
-            <div class="dash-alert dash-alert--success" role="status">
-                {{ session('sukses') }}
-            </div>
-        @endif
-
-        @if (session('galat'))
-            <div class="dash-alert dash-alert--error" role="alert">
-                {{ session('galat') }}
-            </div>
-        @endif
-
         <form method="GET" action="{{ route('verifikasi.index') }}" class="dash-toolbar">
             <div class="dash-toolbar__filters">
                 <div class="dash-toolbar__group">

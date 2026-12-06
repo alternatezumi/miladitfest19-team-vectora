@@ -23,17 +23,7 @@
                 </header>
 
                 <div class="dash-card__body">
-                    @if (session('sukses'))
-                        <div class="dash-alert dash-alert--success" role="status">
-                            {{ session('sukses') }}
-                        </div>
-                    @endif
-
-                    @if (session('galat'))
-                        <div class="dash-alert dash-alert--error" role="alert">
-                            {{ session('galat') }}
-                        </div>
-                    @elseif ($errors->any())
+                    @if ($errors->any())
                         <div class="dash-alert dash-alert--error" role="alert">
                             Email atau kata sandi belum sesuai. Silakan periksa kembali isian Anda.
                         </div>
