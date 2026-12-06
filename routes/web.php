@@ -20,6 +20,8 @@ Route::get('/login', [AuthController::class, 'showLogin'])->middleware('guest')-
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest')->name('login.proses');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/api/peta/lapak', [PetaController::class, 'api'])->name('api.peta.lapak');
+Route::get('/daftar', [AuthController::class, 'showRegister'])->middleware('guest')->name('register');
+Route::post('/daftar', [AuthController::class, 'register'])->middleware('guest')->name('register.store');
 // ===== BLOK A: PUBLIK DAN AUTH (be-core) — SELESAI =====
 
 
