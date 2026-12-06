@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,8 +64,12 @@
 
                             @if(auth()->user()->punyaPeran('admin_disperindag'))
                                 <a href="{{ route('retribusi.index') }}"
-                                   class="py-4 border-b-2 transition-colors {{ request()->routeIs('retribusi.*') || request()->routeIs('zona.*') ? 'border-white text-white font-medium' : 'border-transparent text-slate-300 hover:text-white' }}">
+                                   class="py-4 border-b-2 transition-colors {{ request()->routeIs('retribusi.*') ? 'border-white text-white font-medium' : 'border-transparent text-slate-300 hover:text-white' }}">
                                     Retribusi
+                                </a>
+                                <a href="{{ route('zona.index') }}"
+                                   class="py-4 border-b-2 transition-colors {{ request()->routeIs('zona.*') ? 'border-white text-white font-medium' : 'border-transparent text-slate-300 hover:text-white' }}">
+                                    Zona &amp; Tarif
                                 </a>
                             @endif
                         @endauth
@@ -118,29 +122,38 @@
         </div>
 
         {{-- Menu Mobile --}}
-        <div id="mobile-menu" class="hidden md:hidden bg-[#172228] border-t border-white/10 px-4 py-3 space-y-2 text-sm">
-            <a href="{{ route('peta.index') }}" class="block py-1.5 text-white font-medium">Peta</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#172228] border-t border-white/10 px-4 py-3 space-y-1 text-sm">
+            <a href="{{ route('peta.index') }}"
+               class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('peta.index') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Peta</a>
             @guest
-                <a href="{{ route('peta.index') }}#tentang" class="block py-1.5 text-slate-300">Tentang</a>
+                <a href="{{ route('peta.index') }}#tentang"
+                   class="min-h-[44px] flex items-center px-2.5 rounded-md text-slate-200 hover:bg-white/5 transition-colors">Tentang</a>
                 <div class="pt-2 flex gap-2">
-                    <a href="{{ route('login') }}" class="flex-1 text-center py-2 border border-white/30 text-white rounded-md">Masuk</a>
-                    <a href="{{ route('register') }}" class="flex-1 text-center py-2 bg-[#1B5FA8] text-white rounded-md">Daftar Lapak</a>
+                    <a href="{{ route('login') }}" class="flex-1 min-h-[44px] flex items-center justify-center border border-white/30 text-white rounded-md">Masuk</a>
+                    <a href="{{ route('register') }}" class="flex-1 min-h-[44px] flex items-center justify-center bg-[#1B5FA8] text-white rounded-md">Daftar Lapak</a>
                 </div>
             @else
                 @if(auth()->user()->punyaPeran('pkl', 'ketua_paguyuban'))
-                    <a href="{{ route('pendaftaran.create') }}" class="block py-1.5 text-slate-200">Daftar Lapak</a>
-                    <a href="{{ route('pendaftaran.saya') }}" class="block py-1.5 text-slate-200">Lapak Saya</a>
-                    <a href="{{ route('retribusi.riwayat') }}" class="block py-1.5 text-slate-200">Retribusi</a>
+                    <a href="{{ route('pendaftaran.create') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('pendaftaran.create') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Daftar Lapak</a>
+                    <a href="{{ route('pendaftaran.saya') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('pendaftaran.saya') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Lapak Saya</a>
+                    <a href="{{ route('retribusi.riwayat') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('retribusi.riwayat') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Retribusi</a>
                 @endif
                 @if(auth()->user()->punyaPeran('admin_satpol'))
-                    <a href="{{ route('verifikasi.index') }}" class="block py-1.5 text-slate-200">Antrean Verifikasi</a>
+                    <a href="{{ route('verifikasi.index') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('verifikasi.*') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Antrean Verifikasi</a>
                 @endif
                 @if(auth()->user()->punyaPeran('admin_disperindag'))
-                    <a href="{{ route('retribusi.index') }}" class="block py-1.5 text-slate-200">Retribusi</a>
+                    <a href="{{ route('retribusi.index') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('retribusi.*') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Retribusi</a>
+                    <a href="{{ route('zona.index') }}"
+                       class="min-h-[44px] flex items-center px-2.5 rounded-md transition-colors {{ request()->routeIs('zona.*') ? 'bg-white/10 text-white font-medium' : 'text-slate-200 hover:bg-white/5' }}">Zona &amp; Tarif</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}" class="pt-2 border-t border-white/10">
                     @csrf
-                    <button type="submit" class="w-full py-2 border border-white/30 text-white rounded-md text-xs">
+                    <button type="submit" class="w-full min-h-[44px] border border-white/30 text-white rounded-md text-xs">
                         Keluar ({{ auth()->user()->nama }})
                     </button>
                 </form>
@@ -170,7 +183,7 @@
     </main>
 
     {{-- Footer Putih sesuai Master Component Shell/Footer --}}
-    <footer class="bg-white border-t border-slate-200 mt-10">
+    <footer class="bg-white border-t border-slate-200 mt-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-1.5">
             <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-[#1B5FA8]">
                 <a href="{{ route('peta.index') }}" class="hover:underline">Peta</a>
@@ -188,6 +201,16 @@
             const menu = document.getElementById('mobile-menu');
             const isHidden = menu.classList.toggle('hidden');
             this.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('#mobile-menu a[href*="#"]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                const menu = document.getElementById('mobile-menu');
+                const btn = document.getElementById('btn-mobile-menu');
+                if (menu && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                    btn?.setAttribute('aria-expanded', 'false');
+                }
+            });
         });
     </script>
     @stack('scripts')

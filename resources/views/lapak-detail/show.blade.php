@@ -23,7 +23,7 @@
     $jamSesuai = !$jamZonaAda || ($jamLapakMulai >= $jamZonaMulai && $jamLapakSelesai <= $jamZonaSelesai);
 @endphp
 
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 space-y-5">
     {{-- Navigasi Kembali --}}
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <a href="{{ route('peta.index') }}" class="font-medium text-[#1B5FA8] hover:underline">
@@ -147,7 +147,7 @@
                 <div class="flex justify-between gap-4 border-b border-slate-100 pb-2">
                     <dt class="text-[#55626B]">Status Zona</dt>
                     <dd class="font-semibold text-right {{ $zona->status_zona === 'diizinkan' ? 'text-[#146635]' : 'text-[#9B1C1C]' }}">
-                        {{ $zona->status_zona }}
+                        {{ ucfirst($zona->status_zona) }}
                     </dd>
                 </div>
                 <div class="flex justify-between gap-4 border-b border-slate-100 pb-2">
