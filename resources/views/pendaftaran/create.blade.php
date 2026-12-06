@@ -42,18 +42,6 @@
             </p>
         </header>
 
-        @if (session('sukses'))
-            <div class="dash-alert dash-alert--success" role="status">
-                {{ session('sukses') }}
-            </div>
-        @endif
-
-        @if (session('galat'))
-            <div class="dash-alert dash-alert--error" role="alert">
-                {{ session('galat') }}
-            </div>
-        @endif
-
         @if ($errors->any())
             <div class="dash-alert dash-alert--error" role="alert">
                 <strong>Pengajuan belum dapat dikirim.</strong> Periksa kembali kolom yang bertanda merah di bawah ini.

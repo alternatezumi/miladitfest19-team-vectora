@@ -23,11 +23,7 @@
                 </header>
 
                 <div class="dash-card__body">
-                    @if (session('galat'))
-                        <div class="dash-alert dash-alert--error" role="alert">
-                            {{ session('galat') }}
-                        </div>
-                    @elseif ($errors->any())
+                    @if ($errors->any())
                         <div class="dash-alert dash-alert--error" role="alert">
                             Mohon periksa kembali isian formulir Anda. Terdapat data yang belum sesuai.
                         </div>

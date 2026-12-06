@@ -30,18 +30,6 @@
             </p>
         </header>
 
-        @if (session('sukses'))
-            <div class="dash-alert dash-alert--success" role="status">
-                {{ session('sukses') }}
-            </div>
-        @endif
-
-        @if (session('galat'))
-            <div class="dash-alert dash-alert--error" role="alert">
-                {{ session('galat') }}
-            </div>
-        @endif
-
         <div class="dash-summary-grid" aria-label="Ringkasan riwayat tagihan retribusi">
             <div class="dash-stat-card dash-stat-card--navy">
                 <div class="dash-stat-card__top">
