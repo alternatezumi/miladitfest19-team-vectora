@@ -171,6 +171,8 @@ Status: **Aktif** = sudah ada di `dev`; **Rencana** = akan dibuat pemilik blok (
 | `beranda` | GET | `/` | publik | A / be-core | Aktif (placeholder) |
 | `login` | GET | `/login` | tamu | A / be-core (view `auth.login` oleh fe-dashboard) | Aktif |
 | `login.proses` | POST | `/login` | tamu | A / be-core | Aktif |
+| `register` | GET | `/daftar` | tamu | A / be-core | Aktif |
+| `register.store` | POST | `/daftar` | tamu | A / be-core | Aktif |
 | `logout` | POST | `/logout` | semua login | A / be-core | Aktif |
 | `api.peta.lapak` | GET | `/api/peta/lapak` | publik | A / be-core | Aktif |
 | `pendaftaran.create` | GET | `/pendaftaran` | `pkl`, `ketua_paguyuban` | B / be-core | Aktif |
@@ -292,3 +294,4 @@ Data seeder (`migrate:fresh --seed`): 8 pengguna, 1 paguyuban, 4 zona (3 `diizin
 | 1.1 | 2026-12-05 11:32 WIB | Blok 2 (`be-core`): Middleware `peran` (`CekPeran`), `AuthController`, `PetaController` (API publik patuh UU PDP + Detail Lapak), `PendaftaranController` (mandiri & kolektif), `VerifikasiController` (Satpol PP). Status route Blok A & B menjadi **Aktif**. Detail field form & variabel Blade dilengkapi di Seksi 6 (`auth.login`, `pendaftaran.saya`, `verifikasi.show`, dan payload kolektif `lapak[n][...]`). | **`fe-dashboard` & `fe-peta`:** Route Blok A & B sudah bisa langsung dipakai. |
 | 1.2 | 2026-12-05 17:45 WIB | `be-core`: Mempertahankan validasi `PendaftaranController` yang menolak pengajuan baru di zona `dilarang` (`zona_id.exists`) dan menyelaraskan `BeCoreP0Test` untuk menguji penolakan validasi tersebut serta aturan marker `merah` / `"Tidak Sesuai Ketentuan"` pada lapak zona `dilarang`. | **Semua anggota:** Pendaftaran baru hanya diizinkan pada zona `diizinkan`; marker `merah` tetap berlaku untuk data lapak di zona `dilarang`. |
 | 1.3 | 2026-12-05 20:35 WIB | `be-core`: Perbaikan RBAC Blok C di `routes/web.php` (3 grup middleware tegas untuk `pkl,ketua_paguyuban`, `admin_disperindag,admin_satpol`, dan `admin_disperindag`), penguncian isolasi data `RetribusiController@riwayat` untuk `ketua_paguyuban`, penambahan `RetribusiRbacTest`, dan aktivasi status route Blok C di Seksi 4. | **Semua anggota:** Seluruh route Blok C kini berstatus **Aktif** dengan pembatasan akses sesuai peran dan isolasi data paguyuban. |
+| 1.4 | 2026-12-05 20:55 WIB | `be-core`: Penambahan alur registrasi publik `/daftar` (`register`, `register.store`) di Blok A untuk peran `pkl` dan `ketua_paguyuban` (otomatis buat `Paguyuban` + `LogAudit` + login & redirect ke `pendaftaran.create`), view `auth/register.blade.php`, pembaruan tautan navbar `@guest` dan `auth/login.blade.php`, serta `RegistrasiPublikTest`. | **Semua anggota:** Tamu yang menekan "Daftar Lapak" kini diarahkan ke `/daftar` untuk membuat akun sebelum mengisi form lapak. |

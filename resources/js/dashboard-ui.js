@@ -1,6 +1,6 @@
 /**
  * PKL Tertata — Branch: fe-dashboard
- * Seluruh skrip interaktif: Login Demo, Pendaftaran (Mandiri & Kolektif), Verifikasi Satpol PP, & Retribusi
+ * Seluruh skrip interaktif: Login, Pendaftaran (Mandiri & Kolektif), Verifikasi Satpol PP, & Retribusi
  */
 document.addEventListener('DOMContentLoaded', function () {
     initLoginPage();
@@ -15,11 +15,8 @@ document.addEventListener('DOMContentLoaded', function () {
    1. Halaman Login
    ========================================================================== */
 function initLoginPage() {
-    const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
-    const submitBtn = document.getElementById('btn-submit-login');
     const toggleBtn = document.getElementById('toggle-password-btn');
-    const demoContainer = document.getElementById('demo-account-list');
 
     if (toggleBtn && passwordInput) {
         toggleBtn.addEventListener('click', function () {
@@ -27,29 +24,6 @@ function initLoginPage() {
             passwordInput.type = isHidden ? 'text' : 'password';
             toggleBtn.textContent = isHidden ? 'Sembunyikan' : 'Lihat';
             toggleBtn.setAttribute('aria-pressed', String(isHidden));
-        });
-    }
-
-    if (demoContainer && emailInput && passwordInput) {
-        const demoPassword = demoContainer.dataset.demoPassword || '';
-        const demoButtons = demoContainer.querySelectorAll('.dash-demo-btn');
-
-        demoButtons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                emailInput.value = btn.dataset.email || '';
-                if (demoPassword) {
-                    passwordInput.value = demoPassword;
-                }
-
-                demoButtons.forEach(function (item) {
-                    item.classList.remove('is-selected');
-                });
-                btn.classList.add('is-selected');
-
-                if (submitBtn) {
-                    submitBtn.focus();
-                }
-            });
         });
     }
 }

@@ -7,26 +7,9 @@
 @endpush
 
 @section('content')
-@php
-    $labelPeranMap = [
-        'pkl' => 'PKL',
-        'ketua_paguyuban' => 'Ketua Paguyuban',
-        'admin_satpol' => 'Admin Satpol PP',
-        'admin_disperindag' => 'Admin Disperindag',
-    ];
-
-    $daftarDemo = !empty($akunDemo) ? $akunDemo : [
-        ['nama' => 'Budi Santoso', 'email' => 'pkl@demo.test', 'peran' => 'pkl'],
-        ['nama' => 'Hendra Pratama', 'email' => 'paguyuban@demo.test', 'peran' => 'ketua_paguyuban'],
-        ['nama' => 'Petugas Satpol PP', 'email' => 'satpol@demo.test', 'peran' => 'admin_satpol'],
-        ['nama' => 'Petugas Disperindag', 'email' => 'disperindag@demo.test', 'peran' => 'admin_disperindag'],
-    ];
-@endphp
-
 <section class="dash-page" aria-labelledby="auth-heading">
-    <div class="dash-container dash-container--narrow">
-        <div class="dash-auth-grid">
-            {{-- Kolom Kiri: Form Login Minimalis --}}
+    <div class="dash-container dash-container--auth">
+        <div class="dash-auth-single">
             <div class="dash-card dash-animate-in">
                 <header class="dash-card__navy-header">
                     <div class="dash-card__navy-top">
@@ -127,56 +110,17 @@
                             Masuk
                         </button>
                     </form>
+
+                    <div class="dash-auth-footer" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
+                        <a href="{{ route('register') }}" class="dash-auth-back-link">
+                            Belum punya akun PKL atau Ketua Paguyuban? Daftar di sini
+                        </a>
+                        <a href="{{ route('peta.index') }}" class="dash-auth-back-link">
+                            &larr; Kembali ke Peta Publik
+                        </a>
+                    </div>
                 </div>
             </div>
-
-            {{-- Kolom Kanan: Panel Masuk Cepat (Akun Demo) --}}
-            <aside class="dash-card dash-animate-in" aria-labelledby="demo-heading">
-                <div class="dash-card__body">
-                    <div class="dash-panel-header">
-                        <h2 id="demo-heading" class="dash-panel-title">Masuk Cepat (Akun Demo)</h2>
-                        <span class="dash-badge dash-badge--neutral">Hanya untuk demo</span>
-                    </div>
-                    <p class="dash-panel-desc">
-                        Pilih salah satu peran di bawah untuk mengisi email dan kata sandi uji coba secara otomatis, lalu tekan Masuk.
-                    </p>
-
-                    <div
-                        class="dash-demo-list"
-                        id="demo-account-list"
-                        data-demo-password="{{ $passwordDemo ?? '' }}"
-                    >
-                        @foreach ($daftarDemo as $akun)
-                            @php
-                                $peranKode = data_get($akun, 'peran', 'pkl');
-                                $peranLabel = $labelPeranMap[$peranKode] ?? $peranKode;
-                                $namaAkun = data_get($akun, 'nama', '');
-                                $emailAkun = data_get($akun, 'email', '');
-                                $judulTombol = in_array($peranKode, ['admin_satpol', 'admin_disperindag'], true)
-                                    ? $peranLabel
-                                    : ($namaAkun ? "{$peranLabel} — {$namaAkun}" : $peranLabel);
-                            @endphp
-                            <button
-                                type="button"
-                                class="dash-demo-btn"
-                                data-email="{{ $emailAkun }}"
-                            >
-                                <span>
-                                    <span class="dash-demo-btn__role">{{ $judulTombol }}</span>
-                                    <span class="dash-demo-btn__email">{{ $emailAkun }}</span>
-                                </span>
-                                <span class="dash-demo-btn__action">Isi akun</span>
-                            </button>
-                        @endforeach
-                    </div>
-
-                    @if (!empty($passwordDemo))
-                        <p class="dash-field-hint" style="margin-top: 1rem;">
-                            Kata sandi semua akun demo: <code>{{ $passwordDemo }}</code>
-                        </p>
-                    @endif
-                </div>
-            </aside>
         </div>
     </div>
 </section>
